@@ -1,0 +1,58 @@
+allow-licenses:
+  - 0BSD
+  - Apache-2.0
+  - BSD-1-Clause
+  - BSD-2-Clause-FreeBSD
+  - BSD-2-Clause
+  - BSD-3-Clause-Attribution
+  - BSD-3-Clause
+  - BSD-Source-Code
+  - bzip2-1.0.6
+  - curl
+  - ISC
+  - JSON
+  - MIT
+  - NTP
+  - OLDAP-2.8
+  - OpenSSL
+  - PDDL-1.0
+  - PostgreSQL
+  - Python-2.0
+  - Ruby
+  - Spencer-94
+  - Unicode-DFS-2015
+  - Unicode-DFS-2016
+  - Unlicense
+  - WTFPL
+  - X11
+  - zlib-acknowledgement
+  - Zlib
+  - MPL-2.0
+  - EPL-2.0
+  - CDDL-1.1
+  - CDLA-Permissive-2.0
+  - Apache 2
+  - Apache 2.0
+  - Apache License 2.0
+  - Apache License Version 2.0
+  - Apache License, Version 2.0
+  - Apache Software License - Version 2.0
+  - The Apache License, Version 2.0
+  - BSD 2-Clause License
+  - EPL 2.0
+  - Eclipse Public License v. 2.0
+  - MIT License
+  - MIT license
+  - The MIT License
+  - MPL 2.0
+baseline-licenses:
+  # ch.qos.logback:logback-classic and logback-core (also offered under EPL 1.0).
+  - GNU Lesser General Public License
+  # org.latencyutils:LatencyUtils.
+  - Public Domain, per Creative Commons CC0
+  # org.reactivestreams:reactive-streams.
+  - MIT-0
+  # javax.annotation:javax.annotation-api, javax.servlet:javax.servlet-api.
+  - CDDL + GPLv2 with classpath exception
+  # com.mysql:mysql-connector-j.
+  - The GNU General Public License, v2 with Universal FOSS Exception, v1.0

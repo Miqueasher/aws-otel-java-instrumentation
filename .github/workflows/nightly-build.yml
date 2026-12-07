@@ -75,6 +75,24 @@ jobs:
         OTEL_JAVA_INSTRUMENTATION_VERSION: ${{ steps.get_versions.outputs.otel_java_instrumentation_version }}
         OTEL_JAVA_CONTRIB_VERSION: ${{ steps.get_versions.outputs.otel_java_contrib_version }}
       run: python scripts/update_dependencies.py
+
+    - name: Setup Java
+      uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+      with:
+        java-version-file: .java-version
+        distribution: temurin
+
+    - name: Publish patched dependencies to maven local
+      uses: ./.github/actions/patch-dependencies
+
+    # When the pins changed, put the matching attribution in the same bot commit, so its PR passes the
+    # dependency-attribution check. If regeneration fails, the bump still goes out and its PR's check flags the file.
+    - name: Regenerate dependency attribution
+      run: |
+        if ! git diff --quiet && ! ./gradlew generateLicenseReport; then
+          echo "::warning::Couldn't regenerate licenses/." \
+            "The bump PR's dependency-attribution check will flag it."
+        fi
     
     - name: Check for changes and commit
       id: check_changes
