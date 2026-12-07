@@ -401,9 +401,40 @@ jobs:
       - name: Build lambda layer
         uses: ./.github/actions/build-lambda-layer
 
+  dependency-attribution:
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON(format('["codebuild-adot-java-runner-{0}-{1}", "image:ubuntu-8.0", "instance-size:small"]', github.run_id, github.run_attempt)) }}
+    steps:
+      - name: Checkout Repo @ SHA - ${{ github.sha }}
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
+
+      - name: Setup Java
+        uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          java-version-file: .java-version
+          distribution: temurin
+
+      - name: Publish patched dependencies to maven local
+        uses: ./.github/actions/patch-dependencies
+
+      - name: Test attribution scripts
+        run: python3 -m unittest discover -s scripts/attribution/tests -t scripts/attribution
+
+      - name: Check committed license report matches regeneration
+        run: |
+          ./gradlew generateLicenseReport
+          git add --intent-to-add licenses
+          if ! git diff --quiet -I '^_[0-9-]+ [0-9:]+ UTC_$' -- licenses; then
+            echo "::error::committed file differs from regeneration: licenses"
+            git diff --stat -- licenses
+            exit 1
+          fi
+
+      - name: Validate dependency licenses
+        run: scripts/validate_dependency_attribution.sh .github/allowed-licenses.yml
+
   all-pr-checks-pass:
     runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON(format('["codebuild-adot-java-runner-{0}-{1}", "image:ubuntu-8.0", "instance-size:small"]', github.run_id, github.run_attempt)) }}
-    needs: [static-code-checks, testpatch, build, pull-base-images, contract-tests, build-lambda]
+    needs: [static-code-checks, testpatch, build, pull-base-images, contract-tests, build-lambda, dependency-attribution]
     if: always()
     steps:
       - name: Checkout to get workflow file
