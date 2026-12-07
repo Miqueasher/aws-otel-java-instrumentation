@@ -4,7 +4,7 @@
 _2026-12-04 18:30:57 UTC_
 ## Apache 2
 
-**1** **Group:** `joda-time` **Name:** `joda-time` **Version:** `2.8.1` 
+**1** **Group:** `joda-time` **Name:** `joda-time` **Version:** `9.8.1` 
 > - **Project URL**: [http://www.joda.org/joda-time/](http://www.joda.org/joda-time/)
 > - **Manifest License**: Apache 2.0 (Not Packaged)
 > - **POM License**: Apache 2 - [http://www.apache.org/licenses/LICENSE-2.0.txt](http://www.apache.org/licenses/LICENSE-2.0.txt)
